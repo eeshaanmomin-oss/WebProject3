@@ -1,0 +1,16 @@
+{
+  "name": "uh-sugar-land-student-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express server for the UH Sugar Land Student Center website project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^10.6.2"
+  }
+}

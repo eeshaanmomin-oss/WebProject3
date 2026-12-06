@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Request a study, meeting, or collaboration room at the UH Sugar Land Student Center.">
+    <title>Room booking | UH Sugar Land Student Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="brand" href="index.html" aria-label="UH Sugar Land Student Center home"><span class="brand-mark" aria-hidden="true">UH</span><span class="brand-copy"><strong>UNIVERSITY OF HOUSTON</strong><span>SUGAR LAND · STUDENT CENTER</span></span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu"><span></span><span></span></button>
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="index.html">Home</a><a class="active" href="booking.html" aria-current="page">Room booking</a><a href="faq.html">FAQs</a><a href="index.html#contact">Contact</a><a class="button button-outline nav-login" href="index.html#login">Student sign in <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="page-hero booking-page-hero">
+            <div class="container">
+                <p class="eyebrow">MAKE IT A GROUP THING</p>
+                <h1>Room to do<br><span>your thing.</span></h1>
+                <p>Pick a space, choose a time, and send us a request. We’ll follow up at your UH email to confirm.</p>
+                <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Room booking</span></div>
+            </div>
+        </section>
+        <section class="section booking-section">
+            <div class="container booking-layout">
+                <aside class="room-info">
+                    <p class="eyebrow">FIND YOUR FIT</p><h2>Spaces for<br>good work.</h2>
+                    <p class="room-intro">Choose the room that fits your day. These sample spaces are part of the student center website project.</p>
+                    <div class="room-list">
+                        <article class="room-card"><span class="room-number">01</span><div><strong>Lone Star Study Room</strong><span>Quiet study · Small group</span></div></article>
+                        <article class="room-card"><span class="room-number">02</span><div><strong>Bluebonnet Meeting Room</strong><span>Meetings · Student groups</span></div></article>
+                        <article class="room-card"><span class="room-number">03</span><div><strong>Brazos Collaboration Room</strong><span>Group work · Brainstorming</span></div></article>
+                        <article class="room-card"><span class="room-number">04</span><div><strong>Gulf Conference Room</strong><span>Presentations · Conferences</span></div></article>
+                        <article class="room-card"><span class="room-number">05</span><div><strong>Prairie Group Room</strong><span>Clubs · Team projects</span></div></article>
+                    </div>
+                    <div class="notice"><span aria-hidden="true">✳</span><p><strong>A quick heads-up</strong><br>Room names and availability are sample project content. Bookings are held in memory and cleared when the server restarts.</p></div>
+                </aside>
+                <section class="form-card booking-form-card" aria-labelledby="bookingFormTitle">
+                    <div class="form-heading"><span>01 / ROOM REQUEST</span><h2 id="bookingFormTitle">Plan your visit</h2><p>All fields are required.</p></div>
+                    <form id="bookingForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group"><label for="studentName">Your name</label><input id="studentName" name="studentName" autocomplete="name" maxlength="100" placeholder="Jane Coog" required></div>
+                            <div class="form-group"><label for="email">UH student email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@cougarnet.uh.edu" required></div>
+                        </div>
+                        <div class="form-group"><label for="room">Choose a room</label><select id="room" name="room" required><option value="">Select a space</option><option>Lone Star Study Room</option><option>Bluebonnet Meeting Room</option><option>Brazos Collaboration Room</option><option>Gulf Conference Room</option><option>Prairie Group Room</option></select></div>
+                        <div class="form-group"><label for="date">Date</label><input id="date" name="date" type="date" required><p class="form-status" id="availabilityStatus" role="status" aria-live="polite"></p></div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="startTime">Start time</label><input id="startTime" name="startTime" type="time" required></div>
+                            <div class="form-group"><label for="endTime">End time</label><input id="endTime" name="endTime" type="time" required></div>
+                        </div>
+                        <div class="form-group"><label for="purpose">What are you planning?</label><textarea id="purpose" name="purpose" rows="4" maxlength="1000" placeholder="A short note about your meeting or study session..." required></textarea></div>
+                        <button class="button button-red form-submit" type="submit">Send booking request <span aria-hidden="true">→</span></button>
+                        <p class="form-status" id="bookingMessage" role="status" aria-live="polite"></p>
+                        <p class="form-footnote">We’ll use your email only to respond to this request. Please don’t include sensitive information.</p>
+                    </form>
+                </section>
+            </div>
+        </section>
+        <section class="booking-help"><div class="container booking-help-inner"><p class="eyebrow">NEED A HAND?</p><p>Not sure which room to pick? <a href="index.html#contact">Get in touch with us <span aria-hidden="true">↗</span></a>.</p></div></section>
+    </main>
+    <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">UH</span><span class="brand-copy"><strong>UNIVERSITY OF HOUSTON</strong><span>SUGAR LAND · STUDENT CENTER</span></span></a><p>Made for Coogs, by Coogs.<br><span>A CIS 2336 student project.</span></p><div class="footer-links"><a href="booking.html">Room booking</a><a href="faq.html">FAQs</a><a href="references.html">References</a><a href="index.html#contact">Contact</a></div></div><div class="container footer-bottom"><span>© 2026 UH Sugar Land Student Center · Eeshaan Momin</span><a href="references.html">Project resources <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

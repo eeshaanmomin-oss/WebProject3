@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Answers to common questions about this UH Sugar Land Student Center website project.">
+    <title>FAQs | UH Sugar Land Student Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="brand" href="index.html" aria-label="UH Sugar Land Student Center home"><span class="brand-mark" aria-hidden="true">UH</span><span class="brand-copy"><strong>UNIVERSITY OF HOUSTON</strong><span>SUGAR LAND · STUDENT CENTER</span></span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation menu"><span></span><span></span></button>
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="booking.html">Room booking</a><a class="active" href="faq.html" aria-current="page">FAQs</a><a href="index.html#contact">Contact</a><a class="button button-outline nav-login" href="index.html#login">Student sign in <span aria-hidden="true">↗</span></a></nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">A FEW THINGS YOU MIGHT BE WONDERING</p>
+                <h1>Good to <span>know.</span></h1>
+                <p>Quick answers about student spaces, booking, and this class-project website.</p>
+                <div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>FAQs</span></div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container faq-container">
+                <article class="faq-item"><button class="faq-question" type="button"><span>What is the UH Sugar Land Student Center?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>This website is a student-built concept for a welcoming place to study, connect, and collaborate at UH Sugar Land. It is not an official University of Houston service; the room names and building images are illustrative project content, not official campus information.</p></div></article>
+                <article class="faq-item"><button class="faq-question" type="button"><span>Who can use this website?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Anyone can explore the project website. The sample booking and contact forms are designed for UH Cougarnet email addresses.</p></div></article>
+                <article class="faq-item"><button class="faq-question" type="button"><span>How do I request a room?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Open Room booking, enter your name and UH email, choose a room and a future date, and submit the request. The server needs working email settings in a local .env file to send the request.</p></div></article>
+                <article class="faq-item"><button class="faq-question" type="button"><span>Why did my form show an error?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Check that all required fields are filled in with a UH Cougarnet email and valid date and time. If the email service is not configured or the server is offline, the form tells you what went wrong instead of claiming the message was sent.</p></div></article>
+                <article class="faq-item"><button class="faq-question" type="button"><span>Is student sign-in connected to my UH account?</span><span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>No. Sign-in is only a local demonstration of a student login flow; it does not verify identities or communicate with UH. Never enter your actual UH password.</p></div></article>
+                <div class="booking-help"><div class="booking-help-inner"><p class="eyebrow">STILL HAVE A QUESTION?</p><p><a href="index.html#contact">Send the project a message <span aria-hidden="true">↗</span></a>.</p></div></div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">UH</span><span class="brand-copy"><strong>UNIVERSITY OF HOUSTON</strong><span>SUGAR LAND · STUDENT CENTER</span></span></a><p>Made for Coogs, by Coogs.<br><span>A CIS 2336 student project.</span></p><div class="footer-links"><a href="booking.html">Room booking</a><a href="faq.html">FAQs</a><a href="references.html">References</a><a href="index.html#contact">Contact</a></div></div><div class="container footer-bottom"><span>© 2026 UH Sugar Land Student Center · Eeshaan Momin</span><a href="references.html">Project resources <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
