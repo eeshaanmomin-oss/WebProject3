@@ -51,6 +51,50 @@ test("booking API validates, stores, and reports room availability", async funct
     );
     assert.equal(invalidAvailability.status, 400);
 
+    const missingAvailabilityFields = await fetch(`${baseUrl}/api/bookings`);
+    assert.equal(missingAvailabilityFields.status, 400);
+
+    const invalidAvailabilityTime = await fetch(
+        `${baseUrl}/api/bookings?room=${encodeURIComponent(booking.room)}` +
+        `&date=${date}&startTime=11%3A00&endTime=10%3A00`
+    );
+    assert.equal(invalidAvailabilityTime.status, 400);
+
+    const invalidEmailBooking = await fetch(`${baseUrl}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...booking, email: "student@example.com" })
+    });
+    assert.equal(invalidEmailBooking.status, 400);
+
+    const missingBookingField = await fetch(`${baseUrl}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...booking, purpose: " " })
+    });
+    assert.equal(missingBookingField.status, 400);
+
+    const pastDateBooking = await fetch(`${baseUrl}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...booking, date: "2000-01-01" })
+    });
+    assert.equal(pastDateBooking.status, 400);
+
+    const invalidTimeOrderBooking = await fetch(`${baseUrl}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...booking, startTime: "11:00", endTime: "10:00" })
+    });
+    assert.equal(invalidTimeOrderBooking.status, 400);
+
+    const zeroLengthBooking = await fetch(`${baseUrl}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...booking, startTime: "10:00", endTime: "10:00" })
+    });
+    assert.equal(zeroLengthBooking.status, 400);
+
     const createdBooking = await fetch(`${baseUrl}/api/bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -81,4 +125,11 @@ test("booking API validates, stores, and reports room availability", async funct
     const bookingPage = await fetch(`${baseUrl}/booking.html`);
     assert.equal(bookingPage.status, 200);
     assert.match(bookingPage.headers.get("content-type"), /text\/html/);
+
+    for (const filename of ["Exterior.PNG", "Interior 1.PNG", "Interior 2.PNG"]) {
+        const image = await fetch(`${baseUrl}/assets/${encodeURIComponent(filename)}`);
+        assert.equal(image.status, 200, `${filename} should load`);
+        assert.match(image.headers.get("content-type"), /image\/png/);
+        assert.ok((await image.arrayBuffer()).byteLength > 0);
+    }
 });

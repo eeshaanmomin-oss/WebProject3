@@ -1,5 +1,8 @@
 # UH Sugar Land Student Center server
 
+The repository-root `README.md` is the primary backend developer guide. This
+file provides the same setup and API details alongside the backend source.
+
 ## Run locally
 
 From this directory, install dependencies and start Express:
@@ -11,7 +14,7 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000). The static pages in `../Front End/css` are served by Express.
 
-Email notifications are optional. Copy `.env.example` to `.env` and set the SMTP credentials to enable booking and contact notifications. Do not commit `.env`; keep credentials private. Without SMTP configuration, booking requests are still stored for the current server session, and the contact form reports that email is unavailable.
+Email notifications are optional and use Microsoft Graph application authentication. Ask the Microsoft 365 tenant administrator to register/authorize an app with the Microsoft Graph `Mail.Send` application permission and admin consent. Configure the tenant ID, application (client) ID, client secret, and sender mailbox in `.env` using `.env.example` as a template. Restrict the app to the required mailbox using the tenant's Exchange application authorization controls where available. Do not commit `.env` or share its client secret. Without Graph configuration, bookings are still stored for the current server session, and the contact form reports that email is unavailable.
 
 ## Booking endpoints
 

@@ -26,6 +26,17 @@ function setFormBusy(form, busy, label) {
     }
 }
 
+function apiUrl(path) {
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        const localHost = window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1";
+        if (localHost && window.location.port !== "3000") {
+            return `http://localhost:3000${path}`;
+        }
+    }
+    return path;
+}
+
 async function submitRequest(url, values) {
     if (window.location.protocol === "file:") {
         throw new Error("This page is open as a local file and cannot submit forms. Run npm start in the project folder, then open http://localhost:3000.");
@@ -33,10 +44,11 @@ async function submitRequest(url, values) {
 
     let response;
     try {
-        response = await fetch(url, {
+        response = await fetch(apiUrl(url), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(values)
+            body: JSON.stringify(values),
+            cache: "no-store"
         });
     } catch (error) {
         console.error(`Unable to connect to ${url}:`, error);
@@ -140,7 +152,9 @@ if (bookingForm) {
                 queryValues.endTime = endTimeInput.value;
             }
             const query = new URLSearchParams(queryValues);
-            const response = await fetch(`/api/bookings?${query.toString()}`);
+            const response = await fetch(apiUrl(`/api/bookings?${query.toString()}`), {
+                cache: "no-store"
+            });
             const contentType = response.headers.get("content-type") || "";
             if (!contentType.toLowerCase().includes("application/json")) {
                 throw new Error("The server returned an unexpected response while checking availability.");
@@ -184,6 +198,11 @@ if (bookingForm) {
         if (!bookingForm.reportValidity()) return;
 
         const values = Object.fromEntries(new FormData(bookingForm).entries());
+        if (values.endTime <= values.startTime) {
+            showFormMessage(message, "Choose valid times, and make sure the end time is later than the start time.", "");
+            endTimeInput.focus();
+            return;
+        }
         if (!uhEmailPattern.test(values.email)) {
             showFormMessage(message, "Please use your UH Cougarnet student email address.", "");
             document.getElementById("email").focus();

@@ -7,7 +7,7 @@ call the backend APIs. From PowerShell, with the current directory set to the
 project root, run:
 
 ```powershell
-Set-Location "Back End"
+Set-Location "backend"
 npm install
 npm start
 ```
@@ -35,10 +35,10 @@ source and usage information are listed on the References page.
 
 Booking and contact forms submit JSON to the Express API. The booking API checks
 the room, date, time range, and UH Cougarnet email on the server and keeps
-bookings in memory until the server restarts. See `../Back End/README.md` for
-SMTP configuration and backend details.
+bookings in memory until the server restarts. See `../backend/README.md` for
+Microsoft Graph email configuration and backend details.
 
-Run backend integration tests from `Back End` with:
+Run backend integration tests from `backend` with:
 
 ```powershell
 npm test

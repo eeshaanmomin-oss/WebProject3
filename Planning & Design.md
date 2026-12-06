@@ -51,5 +51,6 @@ accessibility.
 
 Room names, facilities, and availability are illustrative. Bookings are
 temporary and are cleared when the server restarts. Optional email
-notifications require local SMTP configuration. Demo sign-in does not
+notifications require Microsoft Graph application configuration and tenant
+administrator consent. Demo sign-in does not
 authenticate UH accounts and must never be used with a real UH password.

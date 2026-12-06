@@ -4,8 +4,8 @@ require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
-const nodemailer = require("nodemailer");
 const bookingRoutes = require("./routes/bookingRoutes");
+const emailService = require("./services/emailService");
 const { isNonEmptyString } = require("./utils/validation");
 
 const app = express();
@@ -23,32 +23,36 @@ app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: false, limit: "10kb" }));
 app.use(express.static(frontendDirectory));
 
+app.use("/api", function (request, response, next) {
+    response.set("Cache-Control", "no-store");
+
+    const origin = request.headers.origin;
+    if (origin) {
+        try {
+            const originUrl = new URL(origin);
+            if (originUrl.hostname === "localhost" || originUrl.hostname === "127.0.0.1") {
+                response.set("Access-Control-Allow-Origin", origin);
+                response.set("Vary", "Origin");
+                response.set("Access-Control-Allow-Headers", "Content-Type");
+                response.set("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+            }
+        } catch (error) {
+            // Ignore malformed Origin headers.
+        }
+    }
+
+    if (request.method === "OPTIONS") {
+        return response.status(204).end();
+    }
+    return next();
+});
+
 app.use("/api/bookings", bookingRoutes);
 
 function emailServiceError(response) {
     return response.status(503).json({
-        message: "Email is not configured. Copy .env.example to .env, enter your Microsoft 365 SMTP credentials, and restart the server. Authenticated SMTP must be enabled for the sending mailbox."
+        message: "Email is not configured. Set the Microsoft Graph application settings in .env and restart the server. The app also needs admin-approved Microsoft Graph Mail.Send permission."
     });
-}
-
-function createTransporter() {
-    return nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: process.env.SMTP_SECURE === "true",
-        auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASSWORD
-        }
-    });
-}
-
-function emailServiceConfigured() {
-    return Boolean(
-        process.env.SMTP_HOST &&
-        process.env.SMTP_USER &&
-        process.env.SMTP_PASSWORD
-    );
 }
 
 app.post("/api/contact", async function (request, response) {
@@ -68,7 +72,7 @@ app.post("/api/contact", async function (request, response) {
         });
     }
 
-    if (!emailServiceConfigured()) {
+    if (!emailService.isConfigured()) {
         return emailServiceError(response);
     }
 
@@ -83,8 +87,7 @@ app.post("/api/contact", async function (request, response) {
     ].join("\n");
 
     try {
-        await createTransporter().sendMail({
-            from: process.env.SMTP_USER,
+        await emailService.sendEmail({
             to: recipientEmail,
             replyTo: contact.email.trim(),
             subject: `Student center contact: ${contact.subject.trim()}`,
@@ -94,9 +97,9 @@ app.post("/api/contact", async function (request, response) {
             message: "Your message was sent. The student project team will follow up by email."
         });
     } catch (error) {
-        console.error("Unable to send contact email:", error.message);
+        console.error("Unable to send contact email:", error.code || error.message);
         return response.status(502).json({
-            message: "The email service couldn’t send your message. Please try again later."
+            message: "The email service couldn’t send your message. Check the server log and Microsoft Graph Mail.Send authorization."
         });
     }
 });

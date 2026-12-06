@@ -1,29 +1,9 @@
 "use strict";
 
-const nodemailer = require("nodemailer");
 const { createBooking, getAvailability } = require("../services/bookingService");
+const emailService = require("../services/emailService");
 
 const recipientEmail = "emomin@cougarnet.uh.edu";
-
-function emailServiceConfigured() {
-    return Boolean(
-        process.env.SMTP_HOST &&
-        process.env.SMTP_USER &&
-        process.env.SMTP_PASSWORD
-    );
-}
-
-function createTransporter() {
-    return nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: process.env.SMTP_SECURE === "true",
-        auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASSWORD
-        }
-    });
-}
 
 function getAvailabilityForRoom(request, response) {
     const { room, date, startTime, endTime } = request.availabilityQuery;
@@ -52,10 +32,9 @@ async function submitBooking(request, response) {
     ].join("\n");
 
     let responseMessage = "Your booking is saved for this server session. It will be cleared when the server restarts.";
-    if (emailServiceConfigured()) {
+    if (emailService.isConfigured()) {
         try {
-            await createTransporter().sendMail({
-                from: process.env.SMTP_USER,
+            await emailService.sendEmail({
                 to: recipientEmail,
                 replyTo: savedBooking.email,
                 subject: `Room booking request: ${savedBooking.room}`,
@@ -63,11 +42,11 @@ async function submitBooking(request, response) {
             });
             responseMessage += " An email notification was sent to the student center.";
         } catch (error) {
-            console.error("Unable to send booking email:", error.message);
-            responseMessage += " The email notification could not be sent; contact the student center directly.";
+            console.error("Unable to send booking email:", error.code || error.message);
+            responseMessage += " The email notification could not be sent. Check the server log and Microsoft Graph Mail.Send authorization.";
         }
     } else {
-        responseMessage += " Email notification is not configured on this server.";
+        responseMessage += " Microsoft Graph email is not configured on this server.";
     }
 
     return response.status(201).json({
